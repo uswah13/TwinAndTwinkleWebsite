@@ -1,0 +1,167 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|c:\\users\\hp\\desktop\\5th sem\\web\\twinandtwinkle\\twinandtwinkle\\views\\admin\\_addproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|solutionrelative:twinandtwinkle\\views\\admin\\_addproduct.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|c:\\users\\hp\\desktop\\5th sem\\web\\twinandtwinkle\\twinandtwinkle\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|solutionrelative:twinandtwinkle\\models\\errorviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|c:\\users\\hp\\desktop\\5th sem\\web\\twinandtwinkle\\twinandtwinkle\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|solutionrelative:twinandtwinkle\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|c:\\users\\hp\\desktop\\5th sem\\web\\twinandtwinkle\\twinandtwinkle\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|solutionrelative:twinandtwinkle\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|c:\\users\\hp\\desktop\\5th sem\\web\\twinandtwinkle\\twinandtwinkle\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|solutionrelative:twinandtwinkle\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|c:\\users\\hp\\desktop\\5th sem\\web\\twinandtwinkle\\twinandtwinkle\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|solutionrelative:twinandtwinkle\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|c:\\users\\hp\\desktop\\5th sem\\web\\twinandtwinkle\\twinandtwinkle\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|solutionrelative:twinandtwinkle\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|c:\\users\\hp\\desktop\\5th sem\\web\\twinandtwinkle\\twinandtwinkle\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|solutionrelative:twinandtwinkle\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|c:\\users\\hp\\desktop\\5th sem\\web\\twinandtwinkle\\twinandtwinkle\\viewcomponents\\dashboardviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{22F45039-9171-4FB7-8AF9-62B38C0AC2CC}|TwinandTwinkle\\TwinandTwinkle.csproj|solutionrelative:twinandtwinkle\\viewcomponents\\dashboardviewcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_AddProduct.cshtml",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Admin\\_AddProduct.cshtml",
+              "RelativeDocumentMoniker": "TwinandTwinkle\\Views\\Admin\\_AddProduct.cshtml",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Admin\\_AddProduct.cshtml",
+              "RelativeToolTip": "TwinandTwinkle\\Views\\Admin\\_AddProduct.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-04T12:34:36.61Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ErrorViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Models\\ErrorViewModel.cs",
+              "RelativeDocumentMoniker": "TwinandTwinkle\\Models\\ErrorViewModel.cs",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Models\\ErrorViewModel.cs",
+              "RelativeToolTip": "TwinandTwinkle\\Models\\ErrorViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-04T12:34:26.09Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "TwinandTwinkle\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "TwinandTwinkle\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-23T14:49:31.567Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "TwinandTwinkle\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "TwinandTwinkle\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-23T14:46:04.167Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\appsettings.json",
+              "RelativeDocumentMoniker": "TwinandTwinkle\\appsettings.json",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\appsettings.json",
+              "RelativeToolTip": "TwinandTwinkle\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-23T14:39:01.888Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Cart\\Index.cshtml",
+              "RelativeDocumentMoniker": "TwinandTwinkle\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Cart\\Index.cshtml",
+              "RelativeToolTip": "TwinandTwinkle\\Views\\Cart\\Index.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAFoAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-31T13:12:57.313Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CartController.cs",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Controllers\\CartController.cs",
+              "RelativeDocumentMoniker": "TwinandTwinkle\\Controllers\\CartController.cs",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Controllers\\CartController.cs",
+              "RelativeToolTip": "TwinandTwinkle\\Controllers\\CartController.cs",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAkwFgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-31T12:59:26.409Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Product\\Details.cshtml",
+              "RelativeDocumentMoniker": "TwinandTwinkle\\Views\\Product\\Details.cshtml",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\Views\\Product\\Details.cshtml",
+              "RelativeToolTip": "TwinandTwinkle\\Views\\Product\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-31T12:59:09.381Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "DashBoardViewComponent.cs",
+              "DocumentMoniker": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\ViewComponents\\DashBoardViewComponent.cs",
+              "RelativeDocumentMoniker": "TwinandTwinkle\\ViewComponents\\DashBoardViewComponent.cs",
+              "ToolTip": "C:\\Users\\hp\\Desktop\\5th sem\\web\\TwinandTwinkle\\TwinandTwinkle\\ViewComponents\\DashBoardViewComponent.cs",
+              "RelativeToolTip": "TwinandTwinkle\\ViewComponents\\DashBoardViewComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T02:24:39.979Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

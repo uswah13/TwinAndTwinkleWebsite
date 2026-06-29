@@ -1,0 +1,186 @@
+﻿@model TwinandTwinkle.Models.ViewModel.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Checkout";
+    Layout = "_Layout";
+
+    decimal subtotal = Model.CartItems?.Sum(i => i.UnitPrice * i.Quantity) ?? 0;
+    decimal tax = Math.Round(subtotal * 0.1m); // 10% tax
+    decimal shipping = subtotal >= 2000 ? 0 : 200;
+    decimal total = subtotal + tax + shipping;
+}
+
+<div class="container py-5 section2">
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3" style="color: #a46a55;">Checkout</h1>
+        <p class="lead text-muted">Complete your order with secure payment</p>
+    </div>
+
+    <form asp-controller="Checkout" asp-action="PlaceOrder" method="post">
+        <div class="row g-5">
+            <!-- Checkout Form -->
+            <div class="col-lg-8">
+                <!-- Contact Information -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="card-title mb-0 fw-bold">
+                            <i class="bi bi-person me-2"></i>Contact Information
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">First Name *</label>
+                                <input asp-for="FirstName" class="form-control" placeholder="Enter first name" required />
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Last Name *</label>
+                                <input asp-for="LastName" class="form-control" placeholder="Enter last name" required />
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Email Address *</label>
+                                <input asp-for="Email" class="form-control" placeholder="your@email.com" required />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Phone Number *</label>
+                                <input asp-for="Phone" class="form-control" placeholder="+92 XXX XXXXXXX" required />
+                                <span asp-validation-for="Phone" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shipping Address -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="card-title mb-0 fw-bold">
+                            <i class="bi bi-geo-alt me-2"></i>Shipping Address
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Address *</label>
+                                <input asp-for="ShippingAddress" class="form-control" placeholder="Street address" required />
+                                <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">City *</label>
+                                <input asp-for="City" class="form-control" placeholder="Your city" required />
+                                <span asp-validation-for="City" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Postal Code *</label>
+                                <input asp-for="PostalCode" class="form-control" placeholder="XXXXX" required />
+                                <span asp-validation-for="PostalCode" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Method -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h5 class="card-title mb-0 fw-bold">
+                            <i class="bi bi-credit-card me-2"></i>Payment Method
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-check mb-3">
+                            <input asp-for="PaymentMethod" class="form-check-input" type="radio" value="COD" id="cashOnDelivery" checked />
+                            <label class="form-check-label fw-bold" for="cashOnDelivery">
+                                Cash on Delivery
+                            </label>
+                            <div class="form-text">Pay when you receive your order</div>
+                        </div>
+                        <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="d-flex justify-content-between">
+                    <a href="/Cart" class="btn btn-outline-dark">
+                        <i class="bi bi-arrow-left"></i> Back to Cart
+                    </a>
+                    <button type="submit" class="btn btn-primary btn-lg" id="confirmOrderBtn">
+                        <i class="bi bi-check-circle"></i> Confirm Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm sticky-top" style="top: 20px;">
+                    <div class="card-header bg-light">
+                        <h5 class="card-title mb-0 fw-bold">Order Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="checkoutItems">
+                            @if (Model.CartItems != null && Model.CartItems.Any())
+                            {
+                                foreach (var item in Model.CartItems)
+                                {
+                                    <div class="d-flex align-items-center mb-3 checkout-item" data-productid="@item.ProductId">
+                                        <img src="@item.Product.ImageUrl" class="rounded me-3" style="width: 60px; height: 60px; object-fit: cover;">
+                                        <div class="flex-fill">
+                                            <h6 class="fw-bold mb-1">@item.Product.Name</h6>
+                                            <p class="text-muted small mb-0">Qty: <span class="item-qty">@item.Quantity</span></p>
+                                        </div>
+                                        <span class="fw-bold text-primary item-total">@((item.UnitPrice * item.Quantity).ToString("N0"))</span>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <p>Your cart is empty.</p>
+                            }
+                        </div>
+
+                        <hr>
+
+                        <!-- Price Breakdown -->
+                        <div>
+                            <div class="d-flex justify-content-between">
+                                <span>Subtotal</span>
+                                <span class="fw-bold" id="checkoutSubtotal">@subtotal.ToString("N0")</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Shipping</span>
+                                <span class="text-success">@((shipping == 0) ? "Free" : shipping.ToString("N0"))</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Tax (10%)</span>
+                                <span class="fw-bold" id="checkoutTax">@tax.ToString("N0")</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <span class="fw-bold fs-5">Total</span>
+                                <span class="fw-bold fs-5 text-primary" id="checkoutTotal">@total.ToString("N0")</span>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                <i class="bi bi-shield-check"></i> Secure checkout · SSL encrypted
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // Optional: show loading on submit
+        document.getElementById('confirmOrderBtn').addEventListener('click', function () {
+            this.innerHTML = '<i class="bi bi-hourglass-split"></i> Confirming...';
+            this.disabled = true;
+            this.form.submit();
+        });
+    </script>
+}

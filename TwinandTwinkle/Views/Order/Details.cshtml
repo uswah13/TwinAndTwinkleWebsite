@@ -1,0 +1,72 @@
+﻿@model List<TwinandTwinkle.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="mt-5 pt-5 border-top mb-7" style="padding-bottom: 100px;">
+    <div class="container my-5">
+        <h2 class="text-center mb-4" style="color: #a46a55;">My Orders</h2>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="accordion" id="ordersAccordion">
+                @foreach (var order in Model)
+                {
+                    <div class="accordion-item mb-3">
+                        <h2 class="accordion-header" id="heading@order.Id">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse@order.Id" aria-expanded="false" aria-controls="collapse@order.Id">
+                                Order #@order.Id - @order.OrderDate.ToString("dd MMM yyyy") - Status: @order.Status
+                            </button>
+                        </h2>
+                        <div id="collapse@order.Id" class="accordion-collapse collapse" aria-labelledby="heading@order.Id" data-bs-parent="#ordersAccordion">
+                            <div class="accordion-body">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered text-center table-hover">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Quantity</th>
+                                                <th>Unit Price (Rs)</th>
+                                                <th>Total Price (Rs)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in order.OrderItems)
+                                            {
+                                                <tr>
+                                                    <td>@item.Product.Name</td>
+                                                    <td>@item.Quantity</td>
+                                                    <td>Rs @String.Format("{0:N0}", item.UnitPrice)</td>
+                                                    <td>Rs @String.Format("{0:N0}", item.Quantity * item.UnitPrice)</td>
+                                                </tr>
+                                            }
+                                            <tr class="table-secondary fw-bold">
+                                                <td colspan="4" class="text-end">Order Total:</td>
+                                                <td>Rs @String.Format("{0:N0}", order.OrderItems.Sum(oi => oi.Quantity * oi.UnitPrice))</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center">
+                You have no orders yet. <a href="/Product" class="btn btn-link">Shop Now</a>
+            </div>
+        }
+
+        <div class="mb-3 mt-4">
+            <a href="/Product" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Continue Shopping
+            </a>
+        </div>
+    </div>
+</div>
+
+

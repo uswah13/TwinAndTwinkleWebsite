@@ -1,0 +1,65 @@
+﻿@model Microsoft.AspNetCore.Identity.IdentityUser
+
+<div class="container my-5">
+
+    <!-- Customer Card -->
+    <div class="card shadow-sm mb-4 border-0">
+        <div class="card-header text-white fw-bold" style="background-color:#a46a55;">
+            Customer Details
+        </div>
+
+        <div class="card-body">
+            <p><strong>Email:</strong> @Model.Email</p>
+            <p><strong>User ID:</strong> @Model.Id</p>
+        </div>
+    </div>
+
+    <!-- Orders Section -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header fw-bold" style="background-color:#f8f4f1;">
+            Orders
+        </div>
+
+        <div class="card-body p-0">
+            @if (ViewBag.Orders != null && ViewBag.Orders.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered text-center mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in ViewBag.Orders)
+                            {
+                                <tr>
+                                    <td>#@order.Id</td>
+                                    <td>Rs @order.Total</td>
+                                    <!-- Show status as text -->
+                                    <td>@order.Status</td>
+                                    <td>@order.OrderDate.ToString("dd MMM yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="p-4 text-muted text-center">
+                    No orders found.
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <a asp-controller="Admin" asp-action="Index" class="btn btn-sm btn-success ms-2">
+            &larr; All Customers
+        </a>
+    </div>
+</div>

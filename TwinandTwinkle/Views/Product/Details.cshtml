@@ -1,0 +1,132 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model TwinandTwinkle.Models.Product
+@inject UserManager<IdentityUser> UserManager
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    ViewData["Title"] = Model.Name;
+    var relatedProducts = (List<TwinandTwinkle.Models.Product>)ViewData["RelatedProducts"];
+}
+
+<main>
+    <div class="container my-5">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/" class="text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a href="/Product" class="text-decoration-none">Products</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+            </ol>
+        </nav>
+
+        <div class="row g-5">
+
+            <!-- Left Side – Images -->
+            <div class="col-lg-6">
+                <div class="main-image text-center mb-4">
+                    <img id="mainImage" src="@Model.ImageUrl" class="img-fluid rounded-3 shadow w-100"
+                         style="max-height: 450px; object-fit: contain;" alt="@Model.Name" />
+                </div>
+
+                @if (Model.GalleryImagesList != null && Model.GalleryImagesList.Any())
+                {
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        @foreach (var img in Model.GalleryImagesList)
+                        {
+                            <img src="@img" class="gallery-thumb rounded-2 border"
+                                 style="width:72px; height:72px; object-fit:cover; cursor:pointer;"
+                                 onclick="changeImage('@img')" />
+                        }
+                    </div>
+                }
+            </div>
+
+            <!-- Right Side – Details -->
+            <div class="col-lg-6">
+                <div class="ps-lg-4">
+                    <h1 class="fw-bold mb-3" style="color:#a46a55;">@Model.Name</h1>
+                    <p class="lead text-muted mb-4">@Model.Description</p>
+
+                    <div class="d-flex align-items-baseline flex-wrap mb-4">
+                        <h2 class="fw-bold me-3 text-primary mb-0">
+                            Rs @String.Format("{0:N0}", Model.Price)
+                        </h2>
+                        <span class="text-success small mt-1">
+                            <i class="bi bi-truck"></i> Free shipping over Rs 2,000
+                        </span>
+                    </div>
+
+                    <!-- Quantity & Customization Form (only for non-admin users) -->
+                    @if (!User.IsInRole("Admin"))
+                    {
+                        <form asp-controller="Cart" asp-action="Add" method="post">
+                            <input type="hidden" name="productId" value="@Model.Id" />
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Quantity</label>
+                                    <div class="input-group input-group-lg">
+                                        <input type="number" id="qty" name="quantity" class="form-control text-center" value="1" min="1" max="10" />
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Availability</label>
+                                    <div class="d-flex align-items-center mt-1">
+                                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                        <span class="text-success">Ready to ship</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="customization" class="form-label fw-bold">
+                                    <i class="bi bi-pencil"></i> Customization (optional)
+                                </label>
+                                <textarea id="customization" name="customizationNote" class="form-control form-control-lg" rows="3"
+                                      placeholder="Enter special instructions..."></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-sm btn-outline-dark">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </button>
+                        </form>
+                    }
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Products -->
+        @if (relatedProducts != null && relatedProducts.Any())
+        {
+            <div class="mt-5 pt-5 border-top mb-7" style="padding-bottom: 100px;">
+                <h3 class="fw-bold mb-3 text-center" style="color: #a46a55;">You May Also Like</h3>
+                <div class="row g-4">
+                    @foreach (var product in relatedProducts.Take(4))
+                    {
+                        <div class="col-lg-3 col-md-4 col-6">
+                            <div class="card h-100 shadow-sm border-0">
+                                <img src="@product.ImageUrl" class="card-img-top" style="height: 180px; object-fit: cover;" alt="@product.Name">
+                                <div class="card-body text-center d-flex flex-column">
+                                    <h6 class="fw-bold">@product.Name</h6>
+                                    <p class="fw-bold text-primary mb-2">Rs @String.Format("{0:N0}", product.Price)</p>
+                                    <a href="/Product/Details/@product.Id" class="btn btn-outline-dark btn-sm mt-auto">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</main>
+
+@section Scripts {
+    <script>
+        function changeImage(src) {
+            document.getElementById("mainImage").src = src;
+        }
+        window.changeImage = changeImage;
+    </script>
+}

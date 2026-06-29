@@ -1,0 +1,59 @@
+﻿@model TwinandTwinkle.Models.ViewModel.OrderTableViewModel
+
+<h3 class="fw-bold mb-3 section-title">Orders List</h3>
+
+<div class="table-responsive">
+    <table class="table table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Products</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>#@order.Id</td>
+                    <td>@order.CustomerEmail</td>
+                    <td>
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var item in order.Items)
+                            {
+                                <li>@item.ProductName</li>
+                            }
+                        </ul>
+                    </td>
+                    <td>
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var item in order.Items)
+                            {
+                                <li>@item.Quantity</li>
+                            }
+                        </ul>
+                    </td>
+                    
+                    <td>
+                        Rs @order.Total
+                    </td>
+                    <td>
+                        <form asp-action="UpdateOrderStatus" asp-controller="Admin" method="post" class="d-flex justify-content-center gap-2">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="orderId" value="@order.Id" />
+                            <select name="status" class="form-select form-select-sm w-auto d-inline">
+                                <option value="Pending" selected="@("Pending" == order.Status)">Pending</option>
+                                <option value="Shipped" selected="@("Shipped" == order.Status)">Shipped</option>
+                                <option value="Delivered" selected="@("Delivered" == order.Status)">Delivered</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-success ms-2">Save</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

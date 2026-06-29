@@ -1,0 +1,72 @@
+﻿@model TwinandTwinkle.Models.ViewModel.DashBoardViewModel
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold section-title">Dashboard</h3>
+    <button class="btn btn-primary d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#quickStats" aria-expanded="false" aria-controls="quickStats">
+        <i class="fas fa-chart-bar"></i>
+    </button>
+</div>
+
+<div class="row mb-4 collapse d-md-block" id="quickStats">
+    <div class="col-12">
+        <div class="row">
+            <!-- Total Products -->
+            <div class="col-xl-3 col-md-6 col-sm-6 col-12 mb-3">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Total Products
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalProducts</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-boxes fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Orders -->
+            <div class="col-xl-3 col-md-6 col-sm-6 col-12 mb-3">
+                <div class="card border-left-success shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                    Total Orders
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalOrders</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-shopping-cart fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Customers -->
+            <div class="col-xl-3 col-md-6 col-sm-6 col-12 mb-3">
+                <div class="card border-left-info shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                    Total Customers
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">@Model.TotalCustomers</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-users fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

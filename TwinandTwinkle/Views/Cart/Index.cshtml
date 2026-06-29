@@ -1,0 +1,120 @@
+﻿@model TwinandTwinkle.Models.Cart
+
+@{
+    ViewData["Title"] = "My Cart";
+    decimal subtotal = Model.Items?.Sum(i => i.UnitPrice * i.Quantity) ?? 0;
+    decimal shipping = subtotal >= 2000 ? 0 : 200;
+    decimal total = subtotal + shipping;
+}
+<main>
+    
+<div class="container py-5">
+    <h2 class="mb-4 fw-bold" style="color:#a46a55;">My Cart</h2>
+
+    @if (Model.Items == null || !Model.Items.Any())
+    {
+        <div class="alert alert-info shadow-sm">
+            Your cart is empty.
+        </div>
+    }
+    else
+    {
+        <div class="mb-3">
+            <a href="/Product" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Continue Shopping
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left: Cart Table -->
+            <div class="col-lg-8">
+                <div class="table-responsive shadow-sm rounded-3">
+                    <table class="table align-middle text-center mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-start">Product</th>
+                               
+                                <th width="120">Price</th>
+                                <th width="150">Qty</th>
+                                <th width="200">Customization</th>
+                                <th width="120">Total</th>
+                                <th width="80"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr class="align-middle">
+                                    <td class="text-start">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img src="@item.Product.ImageUrl" alt="@item.Product.Name" style="height:60px; object-fit:cover; border-radius:5px;" />
+                                            <span class="fw-bold">@item.Product.Name</span>
+                                        </div>
+                                    </td>
+                                    <td>Rs @item.UnitPrice.ToString("N0")</td>
+                                    <td>
+                                        <div class="d-flex justify-content-center align-items-center">
+                                            <form asp-action="UpdateQuantity" method="post" class="d-inline me-1">
+                                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                                <input type="hidden" name="change" value="-1" />
+                                                <button type="submit" class="btn btn-sm btn-outline-dark rounded-circle px-2">-</button>
+                                            </form>
+                                            <span class="mx-2 fw-bold">@item.Quantity</span>
+                                            <form asp-action="UpdateQuantity" method="post" class="d-inline ms-1">
+                                                <input type="hidden" name="productId" value="@item.ProductId" />
+                                                <input type="hidden" name="change" value="1" />
+                                                <button type="submit" class="btn btn-sm btn-outline-dark rounded-circle px-2">+</button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrWhiteSpace(item.CustomizationNote))
+                                        {
+                                            @item.CustomizationNote
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">None</span>
+                                        }
+                                    </td>
+                                    <td>Rs @((item.UnitPrice * item.Quantity).ToString("N0"))</td>
+                                    <td>
+                                        <form asp-action="Remove" method="post">
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <button class="btn btn-sm btn-danger rounded-circle p-2">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right: Cart Summary -->
+            <div class="col-lg-4">
+                <div class="card shadow-sm rounded-3 p-4">
+                    <h5 class="fw-bold mb-4" style="color:#a46a55;">Order Summary</h5>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>Rs @subtotal.ToString("N0")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <span>@(shipping == 0 ? "Free" : "Rs " + shipping.ToString("N0"))</span>
+                    </div>
+                    <hr />
+                    <div class="d-flex justify-content-between fw-bold mb-3">
+                        <span>Total</span>
+                        <span>Rs @total.ToString("N0")</span>
+                    </div>
+                    <a href="/Checkout" class="btn btn-primary w-100 fw-bold py-2">Proceed to Checkout</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+</div>
+</main>

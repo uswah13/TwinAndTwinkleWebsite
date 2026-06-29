@@ -1,0 +1,68 @@
+﻿@model IEnumerable<TwinandTwinkle.Models.Product>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Trendora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/admin.css">
+</head>
+<body>
+    <!-- 🔔 Order Notification Toast Container (TOP) -->
+    <div class="position-fixed top-0 start-50 translate-middle-x p-3"
+         style="z-index: 1100">
+        <div id="orderToastContainer"></div>
+    </div>
+
+    <div class="container">
+        <partial name="_SideBar" />
+    </div>
+
+    <div class="content">
+
+        <section id="dashboard">
+            @await Component.InvokeAsync("DashBoard")
+
+        </section>
+
+        <div class="products-management">
+            <section id="addForm" class="form-section active">
+                <partial name="_AddProduct" />
+            </section>
+
+            <section id="updateForm" class="form-section" style="display: none;">
+                <partial name="_UpdateProduct" />
+            </section>
+
+            <section id="productsSection" class="mt-5">
+                <partial name="_ProductTable" model="Model" />
+            </section>
+
+        </div>
+
+        <hr class="my-5">
+        <section id="ordersSection" class="mt-5">
+            @await Component.InvokeAsync("OrderTable")
+        </section>
+
+        <hr class="my-5">
+        <section id="customersSection" class="mt-5">
+            @await Component.InvokeAsync("CustomerTable")
+        </section>
+
+    </div>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+    <script src="~/js/orderNotifications.js"></script>
+
+    <script src="~/js/admin.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

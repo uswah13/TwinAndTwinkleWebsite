@@ -1,0 +1,26 @@
+﻿@model List<TwinandTwinkle.Models.Product>
+@{
+    ViewData["Title"] = "Products – Twin & Twinkle";
+    Layout = "_Layout";
+}
+
+<div class="container py-5 section2">
+    <h2 class="text-center mb-4">All Products</h2>
+
+    <div class="row g-4">
+        @foreach (var p in Model)
+        {
+            <div class="col-md-4 col-sm-6 px-0">
+                <div class="card shadow-sm product-card h-100">
+                    <img src="@p.ImageUrl" class="card-img-top" alt="@p.Name" />
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title">@p.Name</h5>
+                        <p class="card-text fw-bold">₨@String.Format("{0:N0}", p.Price)</p>
+                        <a href="/Product/Details/@p.Id" class="btn btn-outline-dark mt-auto">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

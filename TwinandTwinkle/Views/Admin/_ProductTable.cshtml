@@ -1,0 +1,115 @@
+﻿@model IEnumerable<TwinandTwinkle.Models.Product>
+
+<h3 class="fw-bold mb-3 section-title">Products List</h3>
+
+<div class="table-responsive">
+    <table class="table table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th class="d-none d-md-table-cell">Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td class="d-none d-md-table-cell">
+                        <img src="@p.ImageUrl" width="40" height="40" class="rounded" />
+                    </td>
+
+                    <td>@p.Name</td>
+
+                    <td>Rs @p.Price</td>
+
+                    <td class="d-none d-lg-table-cell">
+                        @p.Description
+                    </td>
+
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-warning"
+                                onclick="populateEditForm(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { p.Id, p.Name, p.Price, p.Description, p.ImageUrl })))">
+                                <i class="fas fa-edit me-1"></i>Edit
+                            </button>
+
+                            <a asp-controller="Admin" asp-action="Delete" asp-route-id="@p.Id" onclick="return confirm('Delete Product?')" class="btn btn-danger">
+                                <i class="fas fa-trash me-1"></i>Delete
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Add Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    .section-title {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 10px;
+    }
+
+    .table th {
+        background-color: #2c3e50 !important;
+        color: white;
+        font-weight: 600;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    .btn-group-sm > .btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .table-responsive {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .rating {
+        color: #ffc107;
+        font-weight: bold;
+    }
+
+    .img-thumbnail {
+        border: 2px solid #dee2e6;
+        transition: transform 0.2s;
+    }
+
+        .img-thumbnail:hover {
+            transform: scale(1.1);
+        }
+
+    /* Responsive adjustments */
+    media (max-width: 768px) {
+        .btn-group
+
+    {
+        flex-direction: column;
+    }
+
+    .btn-group .btn {
+        margin-bottom: 2px;
+        border-radius: 4px !important;
+    }
+
+    }
+
+    /* Hover effects */
+    .table tbody tr:hover {
+        background-color: rgba(52, 152, 219, 0.05);
+        transition: background-color 0.2s;
+    }
+</style>
